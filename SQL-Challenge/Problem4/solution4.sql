@@ -1,1 +1,1 @@
--- write your solution here
+select * from day_indicator where substring(DAY_INDICATOR,weekday(dates)+1,1)='1';

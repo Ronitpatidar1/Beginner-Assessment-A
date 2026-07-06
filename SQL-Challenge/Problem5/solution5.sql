@@ -1,1 +1,2 @@
--- write your solution here
+with cte as(select ROW_ID,JOB_ROLE,SKILLS, count(JOB_ROLE) over (order by ROW_ID) as grp from job_skills)
+select ROW_ID,max(JOB_ROLE) over (partition by grp) as JOB_ROLE,SKILLS from cte order by ROW_ID;
